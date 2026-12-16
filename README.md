@@ -1,0 +1,9 @@
+# Trailbrake installer
+
+[**Download trailbrake-1.5.1.run**](https://github.com/PiizzS2/trailbrake/raw/download/trailbrake-1.5.1.run), then run it without `sudo`:
+
+```bash
+bash trailbrake-1.5.1.run
+```
+
+This branch only holds the installer. The source code is in [`main`](https://github.com/PiizzS2/trailbrake).
