@@ -1,18 +1,24 @@
-# Trailbrake
+<p align="center"><img src="docs/banner.png" alt="Trailbrake: drivers de force feedback e painel de controlo para volantes no Linux"></p>
 
-Drivers de force feedback e um painel de controlo para volantes de corrida no Linux, num só instalador.
+<p align="center"><a href="README.md">English</a> · <b>Português</b></p>
 
-*[English](README.md)*
+Force feedback, ângulo, pedais e um perfil para cada jogo, com um só instalador e uma só janela. Confirmado num Thrustmaster TMX Pro real; os outros volantes esperam por quem os experimente.
 
-![Página inicial](docs/home.png)
+<p align="center"><img src="docs/demo.gif" alt="O painel a acompanhar uma curva: o volante roda e as barras dos pedais mexem" width="900"></p>
+
+O nome vem de *trail braking*: ir aliviando o travão enquanto se entra na curva. É a curva que está na imagem do topo.
 
 ## O que faz
 
-- **Ligar e conduzir.** Os volantes que arrancam como um comando de Xbox (TMX, TX, TS-XW, G920 e outros) passam sozinhos ao modo completo. Não há comandos para correr.
+- **O volante arranca sozinho.** Os que começam como um comando de Xbox (TMX, TX, TS-XW, G920 e outros) passam ao modo completo sem comandos para correr.
 - **Ajustes** de ângulo, força e centragem, e a força de cada efeito quando o driver deixa, com um botão para testar cada um.
-- **Pedais** ligados ao volante ou com USB próprio, incluindo load cell. Pisas uma vez e essa força passa a valer 100%. A calibração fica nos limites dos eixos no kernel, por isso vale em todos os jogos.
+- **Pedais** ligados ao volante ou com USB próprio, incluindo load cell. Pisas uma vez, com a força com que travas, e essa passa a valer 100% em todos os jogos.
 - **Um perfil por jogo da Steam**, que muda quando o jogo abre.
 - **Português e inglês**, conforme a língua do sistema.
+
+<p align="center"><img src="docs/pedals.pt.png" alt="Página Pedais, com um travão load cell T-LCM" width="820"></p>
+
+<sub>As imagens mostram o painel verdadeiro com um volante simulado.</sub>
 
 ## Que volantes
 
@@ -23,6 +29,8 @@ Até agora só foi experimentado a sério num **TMX Pro**. Se tens outro volante
 ## Instalar
 
 Serve em Arch (e EndeavourOS, CachyOS, Manjaro), Debian, Ubuntu, Mint, Fedora e openSUSE, com kernel 6.1 ou mais recente. Não serve em sistemas com `/usr` fixo, como SteamOS, Bazzite, Silverblue ou NixOS.
+
+Até agora foi usado em EndeavourOS e testado em Ubuntu 24.04 e 26.04. Os pacotes de Fedora e openSUSE têm os mesmos ficheiros, mas ainda ninguém os experimentou.
 
 Descarrega o `trailbrake-<versão>.run` em [Releases](../../releases) e corre-o, sem `sudo`:
 

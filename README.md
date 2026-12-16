@@ -1,22 +1,32 @@
-# Trailbrake
+<p align="center"><img src="docs/banner.png" alt="Trailbrake: force feedback drivers and a control panel for racing wheels on Linux"></p>
 
-Force feedback drivers and a control panel for racing wheels on Linux, in a single installer.
+<p align="center"><b>English</b> · <a href="README.pt.md">Português</a></p>
 
-*[Português](README.pt.md)*
+Force feedback, rotation, pedals and a profile for each game, from one installer and one window. Confirmed on a real Thrustmaster TMX Pro; [other wheels](#which-wheels) are waiting for someone to try them.
 
-![Home page](docs/home.png)
+<p align="center"><img src="docs/demo.gif" alt="The panel while driving through a corner: the wheel turns and the pedal bars follow" width="900"></p>
+
+The name comes from trail braking: easing off the brake while you turn into the corner. That is the curve in the picture above.
 
 ## What it does
 
-- **Plug in and drive.** Wheels that start up as an Xbox pad (TMX, TX, TS-XW, G920 and others) are switched to their full mode by the driver. No commands to run.
-- **Settings** for rotation, strength and centering, plus the strength of each effect when the driver allows it, with a button to test each one.
-- **Pedals**, coming through the wheel or on their own USB, load cell included. Press once and that force becomes 100%. Calibration is stored in the kernel's axis limits, so every game gets it.
-- **A profile per Steam game**, switched when the game starts.
-- **English and Portuguese.** Adding a language is [one file](CONTRIBUTING.md#translations).
+**The wheel starts by itself.** Many wheels start up as an Xbox pad (TMX, TX, TS-XW, G920 and others). The driver switches them to their full mode, with no commands to run.
 
-| Pedals | Wheel |
-|---|---|
-| ![Pedals page](docs/pedals.png) | ![Wheel page](docs/wheel.png) |
+**You set it up by looking at it.** Rotation, strength and centering, plus the strength of each effect when the driver allows it, with a button to test each one.
+
+<p align="center"><img src="docs/wheel.png" alt="Wheel page, with the strength of each force feedback effect and a button to test it" width="820"></p>
+
+**Pedals, load cell included.** They can come through the wheel or have their own USB. Press once, as hard as you brake, and that force becomes 100%. Calibration is stored in the kernel's axis limits, so every game gets it.
+
+<p align="center"><img src="docs/pedals.png" alt="Pedals page, with a T-LCM load cell brake next to the wheel's own throttle and clutch" width="820"></p>
+
+**A profile per Steam game**, switched when the game starts. 900° for drifting, 360° for single-seaters, without touching anything in between.
+
+<p align="center"><img src="docs/games.png" alt="Games page, with a profile for each game" width="820"></p>
+
+**In English and Portuguese.** Adding a language is [one file](CONTRIBUTING.md#translations).
+
+<sub>The pictures show the real panel with a simulated wheel. The games in them are made up.</sub>
 
 ## Which wheels
 
@@ -34,11 +44,17 @@ Trailbrake has its own driver for the TMX and T150. For the others it uses drive
 | Moza, Cammus, Asetek, PXN, VRS | the kernel's own from 6.15, or `universal-pidff` | Not yet |
 | Simucube, OpenFFBoard, FFBeast, AccuForce | the kernel's own | Not yet |
 
+The right driver is one click away, in the System page:
+
+<p align="center"><img src="docs/system.png" alt="System page, with the list of drivers for other wheels" width="820"></p>
+
 "Not yet" means nobody has told us. If you have one of these, [tell us how it went](../../issues/new/choose): that is the most useful thing you can do for this project.
 
 ## Install
 
 Works on Arch (and EndeavourOS, CachyOS, Manjaro), Debian, Ubuntu, Mint, Fedora and openSUSE, with kernel 6.1 or later. It does not work on systems with a read-only `/usr`, such as SteamOS, Bazzite, Silverblue or NixOS.
+
+So far it has been used on EndeavourOS and tested on Ubuntu 24.04 and 26.04. The Fedora and openSUSE packages have the same files but nobody has tried them yet.
 
 Download `trailbrake-<version>.run` from [Releases](../../releases) and run it, without `sudo`:
 
