@@ -47,6 +47,12 @@ Para desinstalar: `bash trailbrake-1.5.0.run --remove`
 1. Abre **Sistema** e carrega em **Reparar driver**.
 2. Se continuar, carrega em **Copiar diagnóstico** e cola o resultado numa [mensagem nova](../../issues/new/choose).
 
+## Apoiar
+
+O Trailbrake é gratuito. Se te poupou trabalho, podes [oferecer-me um café no Ko-fi](https://ko-fi.com/piizz).
+
+O teu volante pode estar a usar um driver feito por outra pessoa. Os projetos delas estão nos [créditos](README.md#credits) e também merecem apoio.
+
 ## Licença
 
 GPL-2.0, ver [LICENSE](LICENSE). O `drivers/hid-tmff2` é GPL-3.0 e a letra é OFL. O Trailbrake não tem ligação a nenhuma marca de volantes.

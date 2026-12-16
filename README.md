@@ -81,6 +81,12 @@ To uninstall: `bash trailbrake-1.5.0.run --remove`
 
 This makes the `.run` and the three packages inside it. It needs `makepkg`, `dpkg-deb`, `rpmbuild`, `zstd` and Python 3.
 
+## Support
+
+Trailbrake is free. If it saved you some trouble, you can [buy me a coffee on Ko-fi](https://ko-fi.com/piizz).
+
+Your wheel may be running on a driver made by someone else: their projects are right below, and they deserve support too.
+
 ## Credits
 
 Trailbrake exists because of these projects. Their code is in [`drivers/`](drivers), unchanged except for `dkms.conf`, each with its license and the exact version used.
