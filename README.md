@@ -56,9 +56,10 @@ Works on Arch (and EndeavourOS, CachyOS, Manjaro), Debian, Ubuntu, Mint, Fedora 
 
 So far it has been used on EndeavourOS and tested on Ubuntu 26.04. The Fedora and openSUSE packages have the same files but nobody has tried them yet.
 
-Download `trailbrake-<version>.run` from [Releases](../../releases) and run it, without `sudo`:
+**[Download trailbrake-1.5.1.run](https://github.com/PiizzS2/trailbrake/raw/download/trailbrake-1.5.1.run)** and run it, without `sudo`. Or do both in the terminal:
 
 ```bash
+curl -LO https://github.com/PiizzS2/trailbrake/raw/download/trailbrake-1.5.1.run
 bash trailbrake-1.5.1.run
 ```
 
