@@ -10,7 +10,7 @@ import struct
 import time
 from pathlib import Path
 
-VERSAO = "1.5.1"
+VERSAO = "1.5.2"
 
 PEDAIS = ("embraiagem", "travao", "acelerador")
 

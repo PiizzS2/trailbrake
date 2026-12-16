@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.2
+
+New icon: a brake trace, easing off into the corner. It is the same program as 1.5.1.
+
 ## 1.5.1
 
 First public release.
@@ -11,7 +15,7 @@ First public release.
 - A profile per Steam game
 - In English, or Portuguese if you pick it in System → Language
 
-**Install:** download `trailbrake-1.5.1.run` below and run `bash trailbrake-1.5.1.run`. It works on Arch, Debian, Ubuntu, Fedora, openSUSE and derivatives.
+It works on Arch, Debian, Ubuntu, Fedora, openSUSE and derivatives.
 
 Confirmed on a real TMX Pro with 1.4.0, which has the same driver under the old name. Do you have another wheel? [Tell us how it went](https://github.com/PiizzS2/trailbrake/issues/new/choose).
 

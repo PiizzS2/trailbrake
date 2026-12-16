@@ -32,14 +32,14 @@ Serve em Arch (e EndeavourOS, CachyOS, Manjaro), Debian, Ubuntu, Mint, Fedora e 
 
 Até agora foi usado em EndeavourOS e testado em Ubuntu 26.04. Os pacotes de Fedora e openSUSE têm os mesmos ficheiros, mas ainda ninguém os experimentou.
 
-**[Descarrega o trailbrake-1.5.1.run](https://github.com/PiizzS2/trailbrake/raw/download/trailbrake-1.5.1.run)** e corre-o, sem `sudo`. Ou faz as duas coisas no terminal:
+**[Descarrega o trailbrake-1.5.2.run](https://github.com/PiizzS2/trailbrake/raw/download/trailbrake-1.5.2.run)** e corre-o, sem `sudo`. Ou faz as duas coisas no terminal:
 
 ```bash
-curl -LO https://github.com/PiizzS2/trailbrake/raw/download/trailbrake-1.5.1.run
-bash trailbrake-1.5.1.run
+curl -LO https://github.com/PiizzS2/trailbrake/raw/download/trailbrake-1.5.2.run
+bash trailbrake-1.5.2.run
 ```
 
-Com `--pt` no fim, o instalador fala português. Para desinstalar: `bash trailbrake-1.5.1.run --remove`
+Com `--pt` no fim, o instalador fala português. Para desinstalar: `bash trailbrake-1.5.2.run --remove`
 
 **Secure Boot:** desliga-o ou regista a chave do DKMS; senão o kernel recusa os drivers.
 
