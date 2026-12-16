@@ -13,6 +13,6 @@ First public release.
 
 **Install:** download `trailbrake-1.5.0.run` below and run `bash trailbrake-1.5.0.run`. It works on Arch, Debian, Ubuntu, Fedora, openSUSE and derivatives.
 
-Confirmed on a real TMX Pro. Do you have another wheel? [Tell us how it went](https://github.com/PiizzS2/trailbrake/issues/new/choose).
+Confirmed on a real TMX Pro with 1.4.0, which has the same driver under the old name. Do you have another wheel? [Tell us how it went](https://github.com/PiizzS2/trailbrake/issues/new/choose).
 
 This program was called tmwheel before. The installer removes the old one and keeps your profiles.
