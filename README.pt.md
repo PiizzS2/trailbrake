@@ -30,7 +30,7 @@ Até agora só foi experimentado a sério num **TMX Pro**. Se tens outro volante
 
 Serve em Arch (e EndeavourOS, CachyOS, Manjaro), Debian, Ubuntu, Mint, Fedora e openSUSE, com kernel 6.1 ou mais recente. Não serve em sistemas com `/usr` fixo, como SteamOS, Bazzite, Silverblue ou NixOS.
 
-Até agora foi usado em EndeavourOS e testado em Ubuntu 24.04 e 26.04. Os pacotes de Fedora e openSUSE têm os mesmos ficheiros, mas ainda ninguém os experimentou.
+Até agora foi usado em EndeavourOS e testado em Ubuntu 26.04. Os pacotes de Fedora e openSUSE têm os mesmos ficheiros, mas ainda ninguém os experimentou.
 
 Descarrega o `trailbrake-<versão>.run` em [Releases](../../releases) e corre-o, sem `sudo`:
 

@@ -54,7 +54,7 @@ The right driver is one click away, in the System page:
 
 Works on Arch (and EndeavourOS, CachyOS, Manjaro), Debian, Ubuntu, Mint, Fedora and openSUSE, with kernel 6.1 or later. It does not work on systems with a read-only `/usr`, such as SteamOS, Bazzite, Silverblue or NixOS.
 
-So far it has been used on EndeavourOS and tested on Ubuntu 24.04 and 26.04. The Fedora and openSUSE packages have the same files but nobody has tried them yet.
+So far it has been used on EndeavourOS and tested on Ubuntu 26.04. The Fedora and openSUSE packages have the same files but nobody has tried them yet.
 
 Download `trailbrake-<version>.run` from [Releases](../../releases) and run it, without `sudo`:
 
