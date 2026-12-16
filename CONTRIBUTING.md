@@ -10,11 +10,11 @@ This is what the project needs most. Open a [wheel report](../../issues/new/choo
 
 The texts in the code are in English. Each other language is one file in `app/idiomas`, named after its code: `pt.json`, `es.json`, `de.json`.
 
-1. Copy `pt.json` to your language and translate the text on the right of each line. Leave `%1` and `{}` where they make sense in your sentence.
+1. Copy `pt.json` to your language, put its name in `_language` and translate the text on the right of each line. Leave `%1` and `{}` where they make sense in your sentence.
 2. Run `python3 test/translations.py`. It tells you about missing texts.
-3. To see it without installing: `LANG=es_ES.UTF-8 PYTHONPATH=app python3 -c "import app; app.main([])"`
+3. To see it without installing, run `PYTHONPATH=app python3 -c "import app; app.main([])"` and pick your language in the System page. It shows up there by itself.
 
-Messages from the installer and from `repair` are only in English and Portuguese, in the scripts themselves.
+Messages from the installer and from `repair` are only in English and Portuguese (`--pt`), in the scripts themselves.
 
 ## Add a wheel
 

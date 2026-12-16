@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.5.0
+## 1.5.1
 
 First public release.
 
@@ -9,10 +9,14 @@ First public release.
 - Rotation, strength, centering and strength per effect
 - Pedals on the wheel or on their own USB, load cell included
 - A profile per Steam game
-- English and Portuguese
+- In English, or Portuguese if you pick it in System → Language
 
-**Install:** download `trailbrake-1.5.0.run` below and run `bash trailbrake-1.5.0.run`. It works on Arch, Debian, Ubuntu, Fedora, openSUSE and derivatives.
+**Install:** download `trailbrake-1.5.1.run` below and run `bash trailbrake-1.5.1.run`. It works on Arch, Debian, Ubuntu, Fedora, openSUSE and derivatives.
 
 Confirmed on a real TMX Pro with 1.4.0, which has the same driver under the old name. Do you have another wheel? [Tell us how it went](https://github.com/PiizzS2/trailbrake/issues/new/choose).
 
 This program was called tmwheel before. The installer removes the old one and keeps your profiles.
+
+## 1.5.0
+
+Never had an installer to download; 1.5.1 replaces it. In 1.5.0 the language followed the system.

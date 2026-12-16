@@ -1249,4 +1249,4 @@ module_hid_driver(tmw_driver);
 MODULE_AUTHOR("Piizz");
 MODULE_DESCRIPTION("Force feedback driver for Thrustmaster TMX and T150 wheels");
 MODULE_LICENSE("GPL");
-MODULE_VERSION("1.5.0");
+MODULE_VERSION("1.5.1");

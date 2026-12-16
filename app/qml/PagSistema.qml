@@ -37,6 +37,24 @@ Item {
                     }
                 }
             }
+            Item {
+                width: parent.width; height: 52
+                Texto { anchors.verticalCenter: parent.verticalCenter; text: qsTr("Language"); color: Tema.suave }
+                Row {
+                    anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                    spacing: 8
+                    Repeater {
+                        model: raiz.e.linguas
+                        Botao {
+                            required property var modelData
+                            implicitHeight: 34
+                            texto: modelData.nome
+                            ligado: raiz.e.lingua === modelData.codigo
+                            onClicado: ponte.mudarLingua(modelData.codigo)
+                        }
+                    }
+                }
+            }
         }
         Column {
             anchors { left: parent.left; right: parent.right; bottom: parent.bottom }

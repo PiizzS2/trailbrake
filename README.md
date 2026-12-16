@@ -24,7 +24,7 @@ The name comes from trail braking: easing off the brake while you turn into the 
 
 <p align="center"><img src="docs/games.png" alt="Games page, with a profile for each game" width="820"></p>
 
-**In English and Portuguese.** Adding a language is [one file](CONTRIBUTING.md#translations).
+**In English, or Portuguese** if you pick it in the System page. Adding a language is [one file](CONTRIBUTING.md#translations).
 
 <sub>The pictures show the real panel with a simulated wheel. The games in them are made up.</sub>
 
@@ -59,12 +59,12 @@ So far it has been used on EndeavourOS and tested on Ubuntu 26.04. The Fedora an
 Download `trailbrake-<version>.run` from [Releases](../../releases) and run it, without `sudo`:
 
 ```bash
-bash trailbrake-1.5.0.run
+bash trailbrake-1.5.1.run
 ```
 
 It installs a regular package for your distribution, plus DKMS so that the drivers are rebuilt on every kernel update. On Arch it replaces `t150_driver`, which would fight over the same wheel.
 
-To uninstall: `bash trailbrake-1.5.0.run --remove`
+To uninstall: `bash trailbrake-1.5.1.run --remove`
 
 **Secure Boot:** either turn it off or enroll the DKMS key; otherwise the kernel refuses the drivers.
 

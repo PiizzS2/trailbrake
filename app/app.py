@@ -51,6 +51,8 @@ class Tradutor(QTranslator):
 class Ponte(QObject):
     """Liga o QML ao volante. Tudo o que é mostrado vem daqui."""
 
+    lingua = Signal()
+
     mudou = Signal()            # volante, perfil, jogos, sistema
     eixos = Signal()            # posição, a 60 Hz enquanto houver movimento
     aviso = Signal(str, bool)   # texto, é erro
@@ -677,6 +679,14 @@ class Ponte(QObject):
             self._t_gravar.start()
         self.mudou.emit()
 
+    @Slot(str)
+    def mudarLingua(self, codigo):
+        nucleo.usar_lingua(codigo)
+        self.config.dados["lingua"] = nucleo.LINGUA
+        self._t_gravar.start()
+        self.lingua.emit()
+        self.mudou.emit()
+
     def _ver_instalados(self):
         self._instalados = {k: nucleo.driver_instalado(k) for k in nucleo.DRIVERS}
 
@@ -783,7 +793,8 @@ class Ponte(QObject):
             "calibrados": calibrados,
             "teste": self._teste, "reparar": bool(self._reparacao),
             "auto": self.config.dados["auto"], "tabuleiro": self.config.dados["tabuleiro"],
-            "arranque": AUTOSTART.exists(), "versao": nucleo.VERSAO, "kernel": os.uname().release,
+            "arranque": AUTOSTART.exists(), "lingua": nucleo.LINGUA,
+            "linguas": [{"codigo": c, "nome": n} for c, n in nucleo.linguas()], "versao": nucleo.VERSAO, "kernel": os.uname().release,
         }
 
     @Property("QVariantList", notify=mudou)
@@ -845,8 +856,7 @@ def main(argumentos):
         QFontDatabase.addApplicationFont(str(f))
 
     tradutor = Tradutor()
-    if nucleo.TRADUCAO:
-        app.installTranslator(tradutor)
+    app.installTranslator(tradutor)
     ponte = Ponte()
     motor = QQmlApplicationEngine()
     motor.rootContext().setContextProperty("ponte", ponte)
@@ -878,6 +888,7 @@ def main(argumentos):
     abrir = QAction(_("Open"), menu)
     abrir.triggered.connect(mostrar)
     fechar = QAction(_("Quit"), menu)
+    ponte.lingua.connect(lambda: (motor.retranslate(), abrir.setText(_("Open")), fechar.setText(_("Quit"))))
     fechar.triggered.connect(sair)
     menu.addActions([abrir, fechar])
     icone = QSystemTrayIcon(app.windowIcon(), app)

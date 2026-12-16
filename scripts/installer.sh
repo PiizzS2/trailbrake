@@ -3,12 +3,19 @@
 # Trailbrake @VER@ - installs the drivers and the panel for your racing wheel
 #   bash trailbrake-@VER@.run            install or update
 #   bash trailbrake-@VER@.run --remove   uninstall
+#   --pt                                 messages in Portuguese
 # Arch and derivatives, Debian/Ubuntu/Mint, Fedora and openSUSE.
 set -uo pipefail
 SUM=@SUM@
 self=$(readlink -f "$0")
-LINGUA=en
-[[ ${LC_ALL:-${LC_MESSAGES:-${LANG:-}}} == pt* ]] && LINGUA=pt
+LINGUA=en action=
+for a in "$@"; do
+	case $a in
+	--pt) LINGUA=pt ;;
+	--remove) action=remove ;;
+	*) echo "usage: bash $(basename "$self") [--pt] [--remove]"; exit 1 ;;
+	esac
+done
 
 # Double-clicked, without a terminal: open one, so that the password can be typed
 if [[ ! -t 0 && -z ${TRAILBRAKE_WINDOW:-} && -n ${DISPLAY:-}${WAYLAND_DISPLAY:-} ]]; then
@@ -53,7 +60,7 @@ family=$(distro_family)
 [[ $family != other ]] || die "I don't know this distribution. It works on Arch, Debian/Ubuntu, Fedora, openSUSE and derivatives." \
 	"não conheço esta distribuição. Serve em Arch, Debian/Ubuntu, Fedora, openSUSE e derivadas."
 
-if [[ ${1:-} == --remove ]]; then
+if [[ $action == remove ]]; then
 	if [[ $family == arch ]]; then sudo pacman -Rns trailbrake; else uninstall trailbrake; fi || finish 1
 	sudo rm -rf /opt/trailbrake
 	msg "Removed. Your profiles are still in ~/.config/trailbrake." "Removido. Os teus perfis continuam em ~/.config/trailbrake."

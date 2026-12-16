@@ -10,29 +10,35 @@ import struct
 import time
 from pathlib import Path
 
-VERSAO = "1.5.0"
+VERSAO = "1.5.1"
 
 PEDAIS = ("embraiagem", "travao", "acelerador")
 
 
 # ------------------------------------------------------------------- tradução
-# O código tem os textos em inglês. idiomas/<língua>.json traz os outros.
+# O código tem os textos em inglês, que é a língua de origem. Cada
+# idiomas/<língua>.json traz outra, que se escolhe na página System.
 
-def _ler_traducao():
-    for var in ("LC_ALL", "LC_MESSAGES", "LANG"):
-        if os.environ.get(var):
-            lingua = re.split(r"[_.@]", os.environ[var])[0]
-            break
-    else:
-        return "en", {}
-    try:
-        texto = (Path(__file__).parent / "idiomas" / f"{lingua}.json").read_text("utf-8")
-        return lingua, json.loads(texto)
-    except (OSError, ValueError):
-        return "en", {}
+IDIOMAS = Path(__file__).parent / "idiomas"
+LINGUA, TRADUCAO = "en", {}
 
 
-LINGUA, TRADUCAO = _ler_traducao()
+def linguas():
+    """[(código, nome)], inglês primeiro."""
+    lista = [("en", "English")]
+    for f in sorted(IDIOMAS.glob("*.json")):
+        try:
+            lista.append((f.stem, json.loads(f.read_text("utf-8")).get("_language", f.stem)))
+        except (OSError, ValueError):
+            pass
+    return lista
+
+
+def usar_lingua(codigo):
+    global LINGUA, TRADUCAO
+    LINGUA, TRADUCAO = "en", {}
+    if codigo in (c for c, _nome in linguas()[1:]):
+        LINGUA, TRADUCAO = codigo, json.loads((IDIOMAS / f"{codigo}.json").read_text("utf-8"))
 
 
 def _(texto):
@@ -183,8 +189,9 @@ class Config:
         base = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
         self.ficheiro = Path(pasta or Path(base) / "trailbrake") / "config.json"
         self.dados = {"ativo": GERAL, "perfis": {GERAL: dict(PADRAO)}, "pedais": {},
-                      "eixos": {}, "auto": True, "tabuleiro": True}
+                      "eixos": {}, "auto": True, "tabuleiro": True, "lingua": "en"}
         self.ler()
+        usar_lingua(self.dados["lingua"])
 
     def ler(self):
         try:

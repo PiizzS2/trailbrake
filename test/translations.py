@@ -23,6 +23,9 @@ for f in (APP / "app.py", APP / "nucleo.py", APP / "trailbrake"):
 mau = 0
 for f in sorted((APP / "idiomas").glob("*.json")):
     t = json.loads(f.read_text("utf-8"))
+    if not t.pop("_language", ""):
+        print(f"{f.name}: missing _language, the name of the language in that language")
+        mau = 1
     # names of brands and models alone are the same in every language
     faltam = sorted(u for u in usados - set(t) if not re.match(r"(Thrustmaster|Fanatec|Logitech G PRO|Simagic)\b", u))
     sobram = sorted(set(t) - usados)

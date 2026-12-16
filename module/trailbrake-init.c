@@ -417,4 +417,4 @@ module_exit(tmi_exit);
 MODULE_AUTHOR("Piizz");
 MODULE_DESCRIPTION("Switches Thrustmaster and Logitech wheels to their full mode");
 MODULE_LICENSE("GPL");
-MODULE_VERSION("1.5.0");
+MODULE_VERSION("1.5.1");

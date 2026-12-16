@@ -14,7 +14,7 @@ O nome vem de *trail braking*: ir aliviando o travão enquanto se entra na curva
 - **Ajustes** de ângulo, força e centragem, e a força de cada efeito quando o driver deixa, com um botão para testar cada um.
 - **Pedais** ligados ao volante ou com USB próprio, incluindo load cell. Pisas uma vez, com a força com que travas, e essa passa a valer 100% em todos os jogos.
 - **Um perfil por jogo da Steam**, que muda quando o jogo abre.
-- **Português e inglês**, conforme a língua do sistema.
+- **Em inglês e português.** Abre em inglês; muda-se em **System → Language**.
 
 <p align="center"><img src="docs/pedals.pt.png" alt="Página Pedais, com um travão load cell T-LCM" width="820"></p>
 
@@ -35,17 +35,17 @@ Até agora foi usado em EndeavourOS e testado em Ubuntu 26.04. Os pacotes de Fed
 Descarrega o `trailbrake-<versão>.run` em [Releases](../../releases) e corre-o, sem `sudo`:
 
 ```bash
-bash trailbrake-1.5.0.run
+bash trailbrake-1.5.1.run
 ```
 
-Para desinstalar: `bash trailbrake-1.5.0.run --remove`
+Com `--pt` no fim, o instalador fala português. Para desinstalar: `bash trailbrake-1.5.1.run --remove`
 
 **Secure Boot:** desliga-o ou regista a chave do DKMS; senão o kernel recusa os drivers.
 
 ## Quando algo falha
 
-1. Abre **Sistema** e carrega em **Reparar driver**.
-2. Se continuar, carrega em **Copiar diagnóstico** e cola o resultado numa [mensagem nova](../../issues/new/choose).
+1. Abre **System** e carrega em **Repair driver**.
+2. Se continuar, carrega em **Copy diagnostics** e cola o resultado numa [mensagem nova](../../issues/new/choose).
 
 ## Apoiar
 

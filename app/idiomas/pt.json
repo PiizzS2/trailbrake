@@ -1,4 +1,5 @@
 {
+ "_language": "Português",
  " · for the wheel you have plugged in": " · para o volante que tens ligado",
  " · optional, with more effects": " · opcional, com mais efeitos",
  "%1, no driver": "%1, sem driver",
@@ -54,6 +55,7 @@
  "It has its own profile: %1": "Tem perfil próprio: %1",
  "It takes a few seconds. If it stays here, unplug the USB cable, wait a little and plug it in again.": "Demora uns segundos. Se ficar aqui, desliga o cabo USB, espera um pouco e volta a ligar.",
  "It uses the general profile. Create one to have angle and strength just for this game.": "Usa o perfil geral. Cria um perfil para ter ângulo e força só deste jogo.",
+ "Language": "Língua",
  "Left": "Esquerda",
  "Logitech G25, G27, G29, G923 PS and older": "Logitech G25, G27, G29, G923 PS e mais antigos",
  "Moza, Cammus, Asetek, PXN, VRS on kernels before 6.15": "Moza, Cammus, Asetek, PXN, VRS em kernels antes do 6.15",
