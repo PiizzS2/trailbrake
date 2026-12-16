@@ -1,0 +1,11 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Called by udev with the wheel's folder: lets its settings be changed without root.
+# Each driver only has some of these files.
+cd "$1" || exit 0
+for f in range gain autocenter combine_pedals alternate_modes \
+	constant_level periodic_level spring_level damper_level friction_level \
+	max_angle ff_strength game_centering game_damper game_friction; do
+	[ -f "$f" ] && chmod 0666 "$f"
+done
+exit 0

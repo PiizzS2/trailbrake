@@ -1,0 +1,5 @@
+https://github.com/berarma/new-lg4ff
+Source version: 2092db19f7b40854e0427a1b2e39eda9f8d0c3cd (2025-05-28)
+Authors: Bernat Arlandis and contributors (GPL-2.0)
+
+Code copied unchanged. Trailbrake only adapted dkms.conf.

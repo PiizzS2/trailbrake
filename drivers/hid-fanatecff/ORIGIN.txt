@@ -1,0 +1,5 @@
+https://github.com/gotzl/hid-fanatecff
+Source version: 426b20fa841d959645ebe8cb2b90f1df1357541d (2026-12-12)
+Authors: gotzl and contributors (GPL-2.0)
+
+Code copied unchanged. Trailbrake only adapted dkms.conf.

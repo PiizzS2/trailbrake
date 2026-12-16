@@ -1,0 +1,20 @@
+# Lets the user change the wheel's settings without being root, like Oversteer
+# does. The files only exist after "bind".
+ACTION=="bind|change", SUBSYSTEM=="hid", DRIVER=="hid-trailbrake|tmff2|fanatec|logitech|logitech-hidpp-device|logitech-dd|simagic-ff", RUN+="/usr/lib/trailbrake/permissions %S%p"
+
+ACTION=="remove", GOTO="trailbrake_end"
+
+# Some games under Proton talk directly to Fanatec bases and to the T300 family
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0eb7", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="044f", ATTRS{idProduct}=="b66d|b66e|b66f|b669|b689|b692|b696", MODE="0660", TAG+="uaccess"
+
+# Pedals with three axes and no buttons are mistaken for motion sensors, and then
+# neither games nor this program can open them. Real sensors in gamepads say so in
+# "properties". Known pedals are already handled by 60-trailbrake.hwdb
+SUBSYSTEM=="input", KERNEL=="event*|js*", ENV{ID_INPUT_ACCELEROMETER}=="1", ATTRS{id/bustype}=="0003", ATTRS{properties}=="0", ENV{ID_INPUT_ACCELEROMETER}="0", ENV{ID_INPUT_JOYSTICK}="1"
+
+# When a wheel or a pedal set is plugged in, apply the profile and calibration of
+# the logged-in user. Does nothing for other controllers.
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_JOYSTICK}=="1", TAG+="systemd", ENV{SYSTEMD_USER_WANTS}+="trailbrake-apply.service"
+
+LABEL="trailbrake_end"

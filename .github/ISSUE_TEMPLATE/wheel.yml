@@ -1,0 +1,33 @@
+name: My wheel or pedals / O meu volante ou pedais
+description: Tell us how it went, good or bad. Conta como correu, bem ou mal.
+labels: [wheel]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model / Modelo
+      placeholder: Thrustmaster T300RS, with T-LCM pedals on USB
+    validations:
+      required: true
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What works? / O que funciona?
+      options:
+        - label: It shows up in the panel / Aparece no painel
+        - label: Steering and pedals move on screen / Volante e pedais mexem no ecrã
+        - label: "\"Left\" pulls left and \"Right\" pulls right / «Esquerda» puxa para a esquerda e «Direita» para a direita"
+        - label: With 360°, the wheel turns 180° to each side / Com 360°, roda 180° para cada lado
+        - label: Force feedback in a game / Force feedback num jogo
+  - type: textarea
+    id: notes
+    attributes:
+      label: What does not work, or is strange? / O que falha, ou é estranho?
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics / Diagnóstico
+      description: "System > Copy diagnostics, or the trailbrake-diag command. Sistema > Copiar diagnóstico."
+      render: text
+    validations:
+      required: true

@@ -1,0 +1,5 @@
+https://github.com/mescon/logitech-trueforce-linux-driver
+Source version: 3a1fceb63722a904cd95e203891f14fc07decb54 (2026-12-10)
+Authors: mescon and contributors (GPL-2.0)
+
+Code copied unchanged. Trailbrake only adapted dkms.conf.

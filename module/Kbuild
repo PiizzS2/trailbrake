@@ -1,0 +1,1 @@
+obj-m := trailbrake-init.o hid-trailbrake.o

@@ -1,0 +1,5 @@
+https://github.com/JacKeTUs/universal-pidff
+Source version: efd9b4af075d98b12140d70474e8fa221137363e (2026-09-22)
+Authors: Tomasz Pakuła (Lawstorant), JacKeTUs and contributors (GPL-2.0)
+
+Code copied unchanged. Trailbrake only adapted dkms.conf.

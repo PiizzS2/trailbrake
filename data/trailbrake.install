@@ -1,0 +1,4 @@
+pre_remove() {
+	/usr/lib/trailbrake/repair clean || true
+	modprobe -rq hid_trailbrake trailbrake_init || true
+}

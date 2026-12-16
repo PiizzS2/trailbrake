@@ -1,0 +1,5 @@
+https://github.com/JacKeTUs/simagic-ff
+Source version: 6fa8c4bc6e9ad09e3913630978f742785fdf6428 (2026-09-27)
+Authors: JacKeTUs and contributors (GPL-2.0)
+
+Code copied unchanged. Trailbrake only adapted dkms.conf.

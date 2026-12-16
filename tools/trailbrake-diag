@@ -1,0 +1,46 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-2.0-only
+# Gathers in one text what is needed to understand why a wheel does not work, or
+# to add a new one. Changes nothing.
+shopt -s nullglob
+
+title() { printf '\n== %s\n' "$1"; }
+
+title "System"
+echo "trailbrake: $(sed -n 's/^VERSAO = "\(.*\)"/\1/p' /usr/lib/trailbrake/nucleo.py 2>/dev/null)"
+echo "distribution: $(. /etc/os-release 2>/dev/null; echo "${PRETTY_NAME:-?}")"
+echo "kernel: $(uname -r)"
+command -v pacman >/dev/null && pacman -Q trailbrake oversteer hid-tmff2-dkms-git t150_driver-dkms-git 2>/dev/null
+command -v dkms >/dev/null && dkms status 2>/dev/null | grep -iE 'trailbrake|t150|tmff|tminit|tmx|lg4ff|fanatec|trueforce|simagic|pidff'
+
+title "Loaded modules"
+lsmod | grep -iE '^(trailbrake|hid_trailbrake|hid_tm|hid_fanatec|hid_logitech|hid_simagic|hid_universal|hid_t150|hid_thrustmaster|xpad|xone|tmx)' || echo "none"
+
+title "Wheels and pedals on USB"
+found=
+for d in /sys/bus/usb/devices/*; do
+	vendor=$(cat "$d/idVendor" 2>/dev/null)
+	[[ $vendor =~ ^(044f|046d|0eb7|346e|3416|2433|0483|3670|11ff|36e6|10f5|16d0|1209|045b|1fc9|30b7|2497|ddfd|5487|cafe|03eb|1dd2)$ ]] || continue
+	found=1
+	echo "$(basename "$d"): $vendor:$(cat "$d/idProduct") version $(cat "$d/bcdDevice") - $(cat "$d/product" 2>/dev/null)"
+	echo "   device driver: $(basename "$(readlink -f "$d/driver")")"
+	for i in "$d":*; do
+		[[ -e $i/driver ]] && echo "   interface driver: $(basename "$(readlink -f "$i/driver")")"
+	done
+done
+[[ $found ]] || echo "no wheel plugged in"
+
+title "Wheel settings"
+for d in /sys/bus/hid/drivers/{hid-trailbrake,tmff2,fanatec,logitech,logitech-dd,logitech-hidpp-device,simagic-ff}/0003:*; do
+	[[ -e $d/range || -e $d/max_angle || -e $d/gain ]] || continue
+	echo "$d"
+	for a in range gain autocenter constant_level periodic_level spring_level damper_level friction_level combine_pedals max_angle ff_strength firmware_version; do
+		[[ -e $d/$a ]] && echo "   $a = $(cat "$d/$a") ($(stat -c %A "$d/$a"))"
+	done
+done
+
+title "Kernel messages"
+if lines=$(dmesg 2>/dev/null); then :; else
+	lines=$(journalctl -k -b --no-pager -o cat 2>/dev/null)
+fi
+grep -iE '044f|thrustmaster|trailbrake|hid-t150|xpad|tmff|logitech|fanatec|ftec|simagic|pidff|module verification|Lockdown' <<<"$lines" | tail -60

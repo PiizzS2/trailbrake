@@ -1,0 +1,6 @@
+[Unit]
+Description=Apply the Trailbrake profile to the wheel
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/trailbrake --apply

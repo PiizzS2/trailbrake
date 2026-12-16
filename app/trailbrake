@@ -1,0 +1,45 @@
+#!/usr/bin/python3
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2026 Piizz
+import os
+import subprocess
+import sys
+
+VENV = "/opt/trailbrake/venv/bin/python"
+sys.path.insert(0, "/usr/lib/trailbrake")
+sys.dont_write_bytecode = True      # so that uninstalling leaves nothing behind
+
+
+def main():
+    import nucleo
+    from nucleo import _
+    opcoes = sys.argv[1:]
+    if "--apply" in opcoes:
+        return nucleo.aplicar_sem_janela()
+    if "--version" in opcoes:
+        return print(nucleo.VERSAO)
+    if set(opcoes) - {"--tray", "--check"}:
+        return print("\n".join((
+            "trailbrake            " + _("opens the wheel panel"),
+            "trailbrake --tray     " + _("opens only the tray icon"),
+            "trailbrake --apply    " + _("applies the profile to the wheel, without a window"),
+            "trailbrake --check    " + _("checks that the panel can open"),
+            "trailbrake --version")))
+    # Where the distribution has no Qt that will do, the installer adds one apart
+    if os.path.exists(VENV) and not sys.prefix.startswith("/opt/trailbrake"):
+        os.execv(VENV, [VENV, os.path.realpath(__file__), *opcoes])
+    try:
+        import app
+    except ImportError as e:
+        texto = _("A part of the panel is missing ({}). Run the Trailbrake installer again.").format(e.name)
+        if "--check" not in opcoes:
+            try:
+                subprocess.run(["notify-send", "-i", "trailbrake", "Trailbrake", texto], check=False)
+            except OSError:
+                pass
+        return texto
+    return app.main(opcoes)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

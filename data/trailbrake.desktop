@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Trailbrake
+GenericName=Racing wheel control panel
+GenericName[pt]=Painel do volante
+Comment=Settings, pedals and profiles for your racing wheel
+Comment[pt]=Ajustes, pedais e perfis do volante
+Exec=trailbrake
+Icon=trailbrake
+Categories=Settings;HardwareSettings;
+Keywords=wheel;volante;pedals;pedais;thrustmaster;logitech;fanatec;moza;simagic;force feedback;sim racing;
+StartupWMClass=trailbrake

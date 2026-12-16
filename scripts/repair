@@ -1,0 +1,162 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-2.0-only
+# Gets the drivers working. Runs as root (pkexec or the installer).
+#   repair                    Trailbrake's own driver and those already installed
+#   repair install <driver>   adds one of those in /usr/share/trailbrake/drivers
+#   repair remove <driver>
+#   repair clean              removes all of them, before uninstalling Trailbrake
+#   repair panel              installs the Qt that the panel needs
+# With --pt first, messages come in Portuguese.
+# The last line written is what the panel shows when something fails.
+set -uo pipefail
+export LC_ALL=C.UTF-8 PATH=/usr/sbin:/usr/bin:/sbin:/bin
+LINGUA=en
+[[ ${1:-} == --pt ]] && { LINGUA=pt; shift; }
+kernel=$(uname -r)
+sources=/usr/share/trailbrake/drivers
+venv=/opt/trailbrake/venv
+# shellcheck source=distro.sh
+. "$(dirname "$(readlink -f "$0")")/distro.sh"
+
+fail() { msg "$@"; exit 1; }
+field() { sed -n "s/^$1=\"\(.*\)\"/\1/p" "$2"; }
+built() { dkms status -m "$1" -k "$kernel" 2>/dev/null | grep -q installed; }
+
+[[ $EUID -eq 0 ]] || fail "this has to run as root" "tem de correr como root"
+
+driver=${2:-}
+if [[ -n $driver ]]; then
+	[[ $driver =~ ^[a-z0-9-]+$ && -f $sources/$driver/dkms.conf ]] || fail "unknown driver: $driver" "não conheço o driver $driver"
+	name=$(field PACKAGE_NAME "$sources/$driver/dkms.conf")
+	version=$(field PACKAGE_VERSION "$sources/$driver/dkms.conf")
+	target=$(field 'DEST_MODULE_NAME\[0\]' "$sources/$driver/dkms.conf")
+fi
+
+drop() { # name version
+	dkms remove "$1/$2" --all >/dev/null 2>&1
+	rm -rf "/usr/src/${1:?}-${2:?}"
+}
+
+drop_driver() { # driver
+	drop "$(field PACKAGE_NAME "$sources/$1/dkms.conf")" "$(field PACKAGE_VERSION "$sources/$1/dkms.conf")"
+	rm -f "/etc/modprobe.d/trailbrake-${1:?}.conf" "/var/lib/trailbrake/${1:?}"
+}
+
+case ${1:-} in
+remove)
+	[[ -n $driver ]] || fail "which driver?" "falta o driver"
+	drop_driver "$driver"
+	# Swap the one in memory for the kernel's own, when the kernel has one
+	modprobe -rq "$target"
+	modprobe -q "$target"
+	msg "driver $driver removed" "driver $driver removido"
+	exit 0 ;;
+clean)
+	for f in /var/lib/trailbrake/*; do
+		[[ -e $f ]] && drop_driver "$(basename "$f")"
+	done
+	exit 0 ;;
+panel)
+	check() { QT_QPA_PLATFORM=offscreen HOME=/tmp XDG_CONFIG_HOME=/nonexistent timeout 60 /usr/bin/trailbrake --check; }
+	ready() { check >/dev/null 2>&1 && msg "panel ready" "painel pronto"; }
+	ready && exit 0
+	case $(distro_family) in
+	arch) distro_install pyside6 qt6-declarative qt6-svg python-evdev ;;
+	debian)
+		distro_install python3-evdev
+		distro_install python3-pyside6.qtcore python3-pyside6.qtgui python3-pyside6.qtwidgets \
+			python3-pyside6.qtnetwork python3-pyside6.qtqml python3-pyside6.qtquick qml6-module-qtquick \
+			qml6-module-qtquick-window qml6-module-qtquick-shapes qml6-module-qtqml-workerscript qt6-svg-plugins ;;
+	fedora) distro_install python3-pyside6 python3-evdev qt6-qtdeclarative qt6-qtsvg ;;
+	suse) distro_install python3-evdev; distro_install python3-pyside6 ;;
+	esac >/dev/null 2>&1	# if this fails, there is another way below
+	ready && exit 0
+	# The distribution has no Qt that will do: use the official one, just for us
+	msg "downloading Qt from PyPI (about 100 MB)" "a descarregar o Qt do PyPI (cerca de 100 MB)"
+	[[ $(distro_family) == debian ]] && distro_install python3-venv libegl1 libgl1 libopengl0 \
+		libxcb-cursor0 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libdbus-1-3 libfontconfig1 >/dev/null
+	# --clear starts over if an earlier attempt was left half done
+	if ! { python3 -m venv --clear --system-site-packages "$venv" &&
+		"$venv/bin/pip" install -q --disable-pip-version-check PySide6-Essentials; }; then
+		fail "could not download Qt. Check your internet connection and try again." \
+			"não consegui descarregar o Qt. Vê a ligação à internet e tenta outra vez."
+	fi
+	"$venv/bin/python" -c 'import evdev' 2>/dev/null ||
+		"$venv/bin/pip" install -q --disable-pip-version-check --ignore-installed evdev ||
+		fail "the python3-evdev package is missing" "falta o pacote python3-evdev"
+	ready && exit 0
+	why=$(check 2>&1 | tail -1)
+	fail "the panel does not start: $why" "o painel não arranca: $why" ;;
+'' | install) ;;
+*) fail "unknown option" "opção desconhecida" ;;
+esac
+
+[[ ${1:-} != install || -n $driver ]] || fail "which driver?" "falta o driver"
+[[ -d /lib/modules/$kernel/kernel ]] ||
+	fail "the kernel was updated. Reboot the computer and try again." \
+		"o kernel foi atualizado. Reinicia o computador e tenta outra vez."
+
+if [[ ! -e /lib/modules/$kernel/build/Makefile ]]; then
+	distro_headers "$kernel" || {
+		advice=$(distro_advice)
+		fail "could not install the headers of kernel $kernel. $advice" \
+			"não consegui instalar os cabeçalhos do kernel $kernel. $advice"
+	}
+fi
+
+build() { # name version
+	built "$1" && return
+	dkms status -m "$1" -v "$2" 2>/dev/null | grep -q . || dkms add -m "$1" -v "$2"
+	dkms install -m "$1" -v "$2" -k "$kernel" --force
+	built "$1"
+}
+# Our own, which comes in the package
+build trailbrake "$(field PACKAGE_VERSION /usr/src/trailbrake-*/dkms.conf)" ||
+	fail "the driver did not build for kernel $kernel. Use \"Copy diagnostics\" to see why." \
+		"o driver não compilou para o kernel $kernel. Usa «Copiar diagnóstico» para ver porquê."
+
+if [[ ${1:-} == install ]]; then
+	# Start clean, so that a new Trailbrake brings the new code
+	drop "$name" "$version"
+	cp -r "$sources/$driver" "/usr/src/$name-$version"
+	if ! build "$name" "$version"; then
+		drop "$name" "$version"
+		fail "$driver does not build on kernel $kernel. Nothing was left installed." \
+			"o $driver não compila no kernel $kernel. Não ficou nada instalado."
+	fi
+	[[ -f $sources/$driver/modprobe.conf ]] &&
+		install -Dm644 "$sources/$driver/modprobe.conf" "/etc/modprobe.d/trailbrake-$driver.conf"
+	install -d /var/lib/trailbrake && touch "/var/lib/trailbrake/$driver"
+else
+	for f in /var/lib/trailbrake/*; do
+		[[ -e $f ]] || continue
+		d=$(basename "$f")
+		[[ -f $sources/$d/dkms.conf ]] || continue
+		n=$(field PACKAGE_NAME "$sources/$d/dkms.conf")
+		v=$(field PACKAGE_VERSION "$sources/$d/dkms.conf")
+		[[ -d /usr/src/$n-$v ]] || cp -r "$sources/$d" "/usr/src/$n-$v"
+		build "$n" "$v" || msg "warning: $d does not build on kernel $kernel" "aviso: o $d não compila no kernel $kernel"
+	done
+fi
+
+# Unload first: on an update, the one in memory is the old driver. hid_tmwheel and
+# tmwheel_init are Trailbrake's own modules from before it had this name; their
+# files may already be gone, and then only rmmod can unload them.
+for m in hid_t150 hid_trailbrake trailbrake_init hid_tmwheel tmwheel_init; do
+	modprobe -rq $m || rmmod $m 2>/dev/null
+done
+if ! { modprobe trailbrake-init && modprobe hid-trailbrake; }; then
+	if command -v mokutil >/dev/null && mokutil --sb-state 2>/dev/null | grep -q enabled; then
+		fail "Secure Boot is blocking the driver. Turn it off in the BIOS, or enroll the DKMS key (see the Secure Boot section of the dkms README)." \
+			"o Secure Boot está a bloquear o driver. Desliga-o na BIOS, ou regista a chave do DKMS (README do dkms, secção Secure Boot)."
+	fi
+	fail "the kernel refused the driver. Use \"Copy diagnostics\" to see why." \
+		"o kernel recusou o driver. Usa «Copiar diagnóstico» para ver porquê."
+fi
+
+if [[ ${1:-} == install ]]; then
+	# Logitech's replaces one of the kernel's, which may be in use
+	modprobe -rq "$target"
+	modprobe "$target" || fail "the kernel refused $driver. Use \"Copy diagnostics\" to see why." \
+		"o kernel recusou o $driver. Usa «Copiar diagnóstico» para ver porquê."
+fi

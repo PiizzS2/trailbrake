@@ -1,0 +1,118 @@
+# USB pedals that the system mistakes for motion sensors, because they have three
+# axes. Without this, games do not see them. Numbers collected in
+# https://github.com/JacKeTUs/simracing-hwdb (GPL-2.0)
+
+# Thrustmaster T-LCM
+id-input:modalias:input:*v044FpB371*
+ ID_INPUT_ACCELEROMETER=0
+ ID_INPUT_JOYSTICK=1
+
+# Logitech RS Pedals
+id-input:modalias:input:*v046DpC277*
+ ID_INPUT_ACCELEROMETER=0
+ ID_INPUT_JOYSTICK=1
+
+# Fanatec CSL Elite
+id-input:modalias:input:*v0EB7p6204*
+ ID_INPUT_ACCELEROMETER=0
+ ID_INPUT_JOYSTICK=1
+
+# Fanatec CSL LC
+id-input:modalias:input:*v0EB7p6205*
+ ID_INPUT_ACCELEROMETER=0
+ ID_INPUT_JOYSTICK=1
+
+# Fanatec CSL Elite V2
+id-input:modalias:input:*v0EB7p6206*
+ ID_INPUT_ACCELEROMETER=0
+ ID_INPUT_JOYSTICK=1
+
+# Fanatec ClubSport V3
+id-input:modalias:input:*v0EB7p183B*
+ ID_INPUT_ACCELEROMETER=0
+ ID_INPUT_JOYSTICK=1
+
+# Heusinkveld Sprint
+id-input:modalias:input:*v30B7p1001*
+ ID_INPUT_ACCELEROMETER=0
+ ID_INPUT_JOYSTICK=1
+
+# Heusinkveld Ultimate
+id-input:modalias:input:*v30B7p1003*
+ ID_INPUT_ACCELEROMETER=0
+ ID_INPUT_JOYSTICK=1
+
+# Asetek Invicta
+id-input:modalias:input:*v2433pF100*
+ ID_INPUT_ACCELEROMETER=0
+ ID_INPUT_JOYSTICK=1
+
+# Asetek Forte
+id-input:modalias:input:*v2433pF101*
+ ID_INPUT_ACCELEROMETER=0
+ ID_INPUT_JOYSTICK=1
+
+# Cammus CP5
+id-input:modalias:input:*v3416p1018*
+ ID_INPUT_ACCELEROMETER=0
+ ID_INPUT_JOYSTICK=1
+
+# Cammus LC100
+id-input:modalias:input:*v3416p1019*
+ ID_INPUT_ACCELEROMETER=0
+ ID_INPUT_JOYSTICK=1
+
+# VRS DirectForce Pro
+id-input:modalias:input:*v0483pA3BE*
+ ID_INPUT_ACCELEROMETER=0
+ ID_INPUT_JOYSTICK=1
+
+# SIMJACK PRO
+id-input:modalias:input:*v2497p5757*
+ ID_INPUT_ACCELEROMETER=0
+ ID_INPUT_JOYSTICK=1
+
+# Simsonn
+id-input:modalias:input:*vDDFDp5008*
+ ID_INPUT_ACCELEROMETER=0
+ ID_INPUT_JOYSTICK=1
+
+# Simsonn Plus X
+id-input:modalias:input:*vDDFDp6011*
+ ID_INPUT_ACCELEROMETER=0
+ ID_INPUT_JOYSTICK=1
+
+# SimRuito
+id-input:modalias:input:*v5487p5401*
+ ID_INPUT_ACCELEROMETER=0
+ ID_INPUT_JOYSTICK=1
+
+# Simnet SP
+id-input:modalias:input:*vCAFEpA301*
+ ID_INPUT_ACCELEROMETER=0
+ ID_INPUT_JOYSTICK=1
+
+# Simgrade VX-Pro
+id-input:modalias:input:*v1209p3115*
+ ID_INPUT_ACCELEROMETER=0
+ ID_INPUT_JOYSTICK=1
+
+# SIMTRECS ProPedal GT
+id-input:modalias:input:*v03EBp2406*
+ ID_INPUT_ACCELEROMETER=0
+ ID_INPUT_JOYSTICK=1
+
+# PXN A30
+id-input:modalias:input:*v11FFpA301*
+ ID_INPUT_ACCELEROMETER=0
+ ID_INPUT_JOYSTICK=1
+
+# Leo Bodnar
+id-input:modalias:input:*v1DD2p100C*
+ ID_INPUT_ACCELEROMETER=0
+ ID_INPUT_JOYSTICK=1
+
+# Leo Bodnar Load Cell
+id-input:modalias:input:*v1DD2p22D0*
+ ID_INPUT_ACCELEROMETER=0
+ ID_INPUT_JOYSTICK=1

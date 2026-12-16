@@ -1,0 +1,13 @@
+__pycache__/
+*.ko
+*.o
+*.mod
+*.mod.c
+.*.cmd
+Module.symvers
+modules.order
+/dist/
+*.run
+*.deb
+*.rpm
+*.pkg.tar.zst

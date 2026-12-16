@@ -1,0 +1,5 @@
+https://github.com/Kimplul/hid-tmff2
+Source version: de19c2c3a18e9d1d3dc4e89eae13d8413e3353d2 (2026-11-23)
+Authors: Kim Kuparinen and contributors (GPL-3.0)
+
+Code copied unchanged. Trailbrake only adapted dkms.conf.
